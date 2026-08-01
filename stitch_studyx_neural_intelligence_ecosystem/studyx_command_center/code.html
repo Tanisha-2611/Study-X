@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StudyX | AI Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=Geist:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --glass-bg: rgba(8, 8, 18, 0.6);
+            --glass-border: rgba(209, 213, 219, 0.1);
+            --neon-blue: rgba(0, 107, 255, 0.3);
+            --neon-violet: rgba(156, 72, 235, 0.3);
+        }
+        body {
+            background-color: #0f1418;
+            color: #dfe3e9;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-panel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        }
+        .neon-glow-blue { box-shadow: 0 0 20px var(--neon-blue); }
+        .neon-glow-violet { box-shadow: 0 0 20px var(--neon-violet); }
+        
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.8s ease-in-out;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .neural-node {
+            position: relative;
+        }
+        .neural-node::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #b1c5ff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #b1c5ff;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#22005d",
+                      "outline": "#8c90a1",
+                      "on-secondary": "#3a0093",
+                      "primary": "#b1c5ff",
+                      "on-tertiary": "#490080",
+                      "outline-variant": "#424655",
+                      "on-primary-fixed-variant": "#0040a0",
+                      "inverse-on-surface": "#2c3136",
+                      "tertiary-fixed-dim": "#ddb7ff",
+                      "on-error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#530dc6",
+                      "secondary": "#cfbdff",
+                      "surface-dim": "#0f1418",
+                      "primary-container": "#006bff",
+                      "secondary-container": "#5614c8",
+                      "inverse-surface": "#dfe3e9",
+                      "on-primary": "#002c72",
+                      "inverse-primary": "#0056d0",
+                      "tertiary-fixed": "#f0dbff",
+                      "primary-fixed": "#dae2ff",
+                      "tertiary": "#ddb7ff",
+                      "surface-container-low": "#171c20",
+                      "primary-fixed-dim": "#b1c5ff",
+                      "surface-container-high": "#262a2f",
+                      "surface-container": "#1b2025",
+                      "surface-variant": "#31353a",
+                      "on-primary-container": "#fffcff",
+                      "secondary-fixed-dim": "#cfbdff",
+                      "surface": "#0f1418",
+                      "surface-container-lowest": "#0a0f13",
+                      "on-tertiary-fixed-variant": "#6900b3",
+                      "on-secondary-container": "#c2acff",
+                      "on-tertiary-container": "#fffcff",
+                      "surface-tint": "#b1c5ff",
+                      "on-tertiary-fixed": "#2c0051",
+                      "tertiary-container": "#9c48eb",
+                      "on-primary-fixed": "#001847",
+                      "on-surface": "#dfe3e9",
+                      "secondary-fixed": "#e9ddff",
+                      "surface-container-highest": "#31353a",
+                      "error": "#ffb4ab",
+                      "on-error": "#690005",
+                      "surface-bright": "#353a3e",
+                      "on-background": "#dfe3e9",
+                      "background": "#0f1418",
+                      "on-surface-variant": "#c2c6d8",
+                      "error-container": "#93000a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "unit": "8px",
+                      "gutter": "24px",
+                      "margin-mobile": "20px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "display-lg-mobile": ["Space Grotesk"],
+                      "body-md": ["Inter"],
+                      "label-caps": ["Geist"],
+                      "headline-xl": ["Space Grotesk"],
+                      "display-lg": ["Space Grotesk"],
+                      "headline-md": ["Space Grotesk"],
+                      "mono-data": ["Geist"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                      "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                      "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background selection:bg-primary/30 min-h-screen">
+<!-- Neural Galaxy Background -->
+<div class="fixed inset-0 z-0">
+<!-- STITCH_SHADER_START:ANIMATION_1 class="absolute inset-0 w-full h-full opacity-60" -->
+<div class="absolute inset-0 w-full h-full opacity-60" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_1" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_1');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+varying vec2 v_texCoord;
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 p = (uv - 0.5) * 2.0;
+    p.x *= u_resolution.x / u_resolution.y;
+
+    float t = u_time * 0.2;
+    
+    // Background void
+    vec3 color = vec3(0.01, 0.01, 0.02);
+    
+    // Neural "waves" / energy fields
+    for(float i = 1.0; i < 4.0; i++) {
+        p.x += 0.3 / i * sin(i * 3.0 * p.y + t + i * 1.5);
+        p.y += 0.3 / i * cos(i * 3.0 * p.x + t + i * 1.5);
+        
+        float dist = length(p);
+        float glow = 0.005 / abs(dist - 0.5);
+        
+        vec3 waveColor = mix(vec3(0.0, 0.42, 1.0), vec3(0.54, 0.36, 1.0), sin(t * 0.5) * 0.5 + 0.5);
+        color += waveColor * glow * (1.0 / i);
+    }
+    
+    // Subtle star/particle field
+    float noise = fract(sin(dot(uv ,vec2(12.9898,78.233))) * 43758.5453);
+    if(noise > 0.995) {
+        color += vec3(0.8, 0.9, 1.0) * (sin(u_time + noise * 100.0) * 0.5 + 0.5);
+    }
+
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_1 -->
+<div class="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background"></div>
+</div>
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-[#080812]/60 backdrop-blur-[20px] border-b border-white/10 shadow-[0_0_20px_rgba(0,107,255,0.15)] h-16 flex justify-between items-center px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">bubble_chart</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:text-headline-md bg-clip-text text-transparent bg-gradient-to-r from-primary to-tertiary tracking-tighter">StudyX</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors p-2 rounded-full hover:bg-white/5">notifications</button>
+<div class="w-10 h-10 rounded-full border border-primary/30 overflow-hidden bg-surface-container-high p-0.5">
+<img class="w-full h-full object-cover rounded-full" data-alt="A futuristic 3D profile avatar of a young professional learner, styled in a cyberpunk minimalist aesthetic with glowing neon blue highlights on their skin and sleek, high-tech headwear. The character is set against a deep violet void background, embodying a high-performance AI-driven persona." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSGxErp0Tbx_pSlprjMHmcWxCALb3oe9sD6EpiCZdrWOoXKVROHYFXwpDkmy6pn1CjUqESO9yWgVVS_rrEjXZBsEumS10-k_0mSRZ5D4Ykjxjx2xC4rCF5n3q3iYvCE8YocxKuEX58jrkaMRdd9y4igDKuRoIoerXObHkzkta38DG40jZWozc3Wz0HTyKPoaRilZHNLyGw-KHIEGUSKcRYgd8aE3pyAupFdOWcATe8iH6i-t0txew"/>
+</div>
+</div>
+</header>
+<main class="relative z-10 pt-24 pb-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Dashboard Top Row: Score & Coach Message -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-10">
+<!-- Learning Score Card -->
+<div class="lg:col-span-5 glass-panel rounded-2xl p-8 flex flex-col items-center justify-center text-center">
+<div class="relative w-48 h-48 mb-6">
+<svg class="w-full h-full">
+<circle class="text-white/5" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="6"></circle>
+<circle class="progress-ring-circle drop-shadow-[0_0_8px_rgba(0,107,255,0.6)]" cx="96" cy="96" fill="transparent" r="88" stroke="url(#blue_violet_grad)" stroke-dasharray="552.92" stroke-dashoffset="110" stroke-linecap="round" stroke-width="8"></circle>
+<defs>
+<lineargradient id="blue_violet_grad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#b1c5ff"></stop>
+<stop offset="100%" stop-color="#9c48eb"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg-mobile text-display-lg-mobile text-primary">82</span>
+<span class="font-label-caps text-label-caps text-outline">LEARNING SCORE</span>
+</div>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 rounded-full">
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+<span class="font-label-caps text-label-caps text-primary">+12% PREDICTED IMPROVEMENT</span>
+</div>
+</div>
+<!-- AI Coach Message -->
+<div class="lg:col-span-7 glass-panel rounded-2xl p-8 flex flex-col justify-center">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-on-primary">psychology</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md-mobile text-primary">AI Learning Coach</h2>
+<p class="font-label-caps text-label-caps text-outline tracking-widest uppercase">System Online</p>
+</div>
+</div>
+<p class="font-headline-md text-headline-md-mobile leading-tight mb-6">
+                    "Your <span class="text-tertiary">mathematics performance</span> improved 18% this week. Focus on <span class="text-primary">Advanced Calculus</span> next to hit your monthly goal."
+                </p>
+<div class="flex gap-3">
+<button class="bg-primary hover:bg-primary/90 text-on-primary px-6 py-3 rounded-xl font-label-caps text-label-caps flex items-center gap-2 transition-all active:scale-95">
+<span class="material-symbols-outlined">auto_fix_high</span> GENERATE STUDY PLAN
+                    </button>
+<button class="glass-panel border-white/20 hover:bg-white/5 text-on-surface px-6 py-3 rounded-xl font-label-caps text-label-caps flex items-center gap-2 transition-all active:scale-95">
+                        DISMISS
+                    </button>
+</div>
+</div>
+</div>
+<!-- Learning Galaxy Visualization (Bento Main) -->
+<div class="glass-panel rounded-3xl p-8 mb-10 overflow-hidden min-h-[400px] relative">
+<div class="absolute top-8 left-8 z-20">
+<h3 class="font-headline-md text-headline-md-mobile text-white mb-1">Learning Galaxy</h3>
+<p class="font-body-md text-body-md text-outline">Interactive knowledge mapping</p>
+</div>
+<!-- Map Visualization Interface -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="relative w-full h-full">
+<!-- Nodes -->
+<div class="absolute top-1/2 left-1/4 neural-node flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-16 h-16 rounded-full glass-panel border-primary/40 flex items-center justify-center text-primary group-hover:scale-110 transition-transform neon-glow-blue">
+<span class="material-symbols-outlined text-3xl">functions</span>
+</div>
+<span class="font-label-caps text-label-caps bg-background/80 px-2 rounded">MATHEMATICS</span>
+</div>
+<div class="absolute top-1/4 left-1/2 neural-node flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-20 h-20 rounded-full glass-panel border-tertiary/40 flex items-center justify-center text-tertiary group-hover:scale-110 transition-transform neon-glow-violet">
+<span class="material-symbols-outlined text-4xl">code</span>
+</div>
+<span class="font-label-caps text-label-caps bg-background/80 px-2 rounded">ALGORITHMS</span>
+</div>
+<div class="absolute bottom-1/4 left-1/2 neural-node flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-14 h-14 rounded-full glass-panel border-outline/40 flex items-center justify-center text-outline group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">translate</span>
+</div>
+<span class="font-label-caps text-label-caps bg-background/80 px-2 rounded">LINGUISTICS</span>
+</div>
+<div class="absolute top-1/2 left-3/4 neural-node flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-12 h-12 rounded-full glass-panel border-primary-container/40 flex items-center justify-center text-primary-container group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-xl">biotech</span>
+</div>
+<span class="font-label-caps text-label-caps bg-background/80 px-2 rounded">BIOLOGY</span>
+</div>
+<!-- Connection Lines (SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-30" stroke="currentColor">
+<line class="text-outline" stroke-width="1" x1="25%" x2="50%" y1="50%" y2="25%"></line>
+<line class="text-outline" stroke-width="1" x1="50%" x2="75%" y1="25%" y2="50%"></line>
+<line class="text-outline" stroke-width="1" x1="50%" x2="50%" y1="75%" y2="25%"></line>
+</svg>
+</div>
+</div>
+<div class="absolute bottom-8 right-8 flex gap-2">
+<button class="w-10 h-10 glass-panel rounded-full flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+<button class="w-10 h-10 glass-panel rounded-full flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">zoom_out</span>
+</button>
+<button class="w-10 h-10 glass-panel rounded-full flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">rocket_launch</span>
+</button>
+</div>
+</div>
+<!-- Recommendations & Daily Missions Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- AI Recommendations -->
+<div class="md:col-span-8 flex flex-col gap-gutter">
+<h3 class="font-headline-md text-headline-md-mobile text-primary">AI Recommendations</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="glass-panel p-6 rounded-2xl hover:bg-white/5 transition-all cursor-pointer group border-l-4 border-l-primary">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">school</span>
+<span class="font-label-caps text-label-caps text-primary px-2 py-1 bg-primary/10 rounded">PRIORITY</span>
+</div>
+<h4 class="font-body-lg text-body-lg text-white mb-2 group-hover:text-primary transition-colors">Master Calculus in 7 days</h4>
+<p class="font-body-md text-body-md text-outline mb-4">Intensive neural path tailored for your current proficiency level.</p>
+<div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[15%]"></div>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-2xl hover:bg-white/5 transition-all cursor-pointer group border-l-4 border-l-tertiary">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-tertiary text-3xl">history_edu</span>
+<span class="font-label-caps text-label-caps text-tertiary px-2 py-1 bg-tertiary/10 rounded">REVISION</span>
+</div>
+<h4 class="font-body-lg text-body-lg text-white mb-2 group-hover:text-tertiary transition-colors">Revise weak concepts</h4>
+<p class="font-body-md text-body-md text-outline mb-4">AI detected decay in Linear Algebra concepts. Refresh now.</p>
+<div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[85%]"></div>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-2xl hover:bg-white/5 transition-all cursor-pointer group col-span-full border-l-4 border-l-primary-container">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 glass-panel rounded-full flex items-center justify-center text-primary-container neon-glow-blue">
+<span class="material-symbols-outlined text-2xl">quiz</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-lg text-body-lg text-white group-hover:text-primary-container transition-colors">Take AI Generated Quiz</h4>
+<p class="font-body-md text-body-md text-outline">Customized evaluation for Neural Network fundamentals.</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Daily Missions -->
+<div class="md:col-span-4 flex flex-col gap-gutter">
+<h3 class="font-headline-md text-headline-md-mobile text-secondary">Daily Missions</h3>
+<div class="glass-panel rounded-3xl p-6 flex flex-col gap-6 neon-glow-violet border-secondary/20">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary fill" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-headline-md text-headline-md-mobile text-white">12 Day Streak</span>
+</div>
+<span class="font-label-caps text-label-caps text-outline">DAY 12/30</span>
+</div>
+<div class="space-y-4">
+<!-- Task 1 -->
+<div class="flex items-center gap-4 p-3 rounded-xl bg-white/5 border border-white/5">
+<div class="w-6 h-6 border-2 border-secondary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-sm">check</span>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md text-white">Complete Daily Drill</p>
+<p class="font-label-caps text-label-caps text-secondary">+50 XP</p>
+</div>
+</div>
+<!-- Task 2 -->
+<div class="flex items-center gap-4 p-3 rounded-xl bg-white/5 border border-white/5 opacity-50">
+<div class="w-6 h-6 border-2 border-outline rounded"></div>
+<div class="flex-1">
+<p class="font-body-md text-body-md text-outline">Analyze 2 Case Studies</p>
+<p class="font-label-caps text-label-caps text-outline">+120 XP</p>
+</div>
+</div>
+<!-- Task 3 -->
+<div class="flex items-center gap-4 p-3 rounded-xl bg-white/5 border border-white/5 opacity-50">
+<div class="w-6 h-6 border-2 border-outline rounded"></div>
+<div class="flex-1">
+<p class="font-body-md text-body-md text-outline">Review Flashcards</p>
+<p class="font-label-caps text-label-caps text-outline">+30 XP</p>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-white/10 flex items-center justify-between">
+<div>
+<p class="font-label-caps text-label-caps text-outline mb-1">UPCOMING REWARD</p>
+<p class="font-body-md text-body-md text-white">Legendary Badge</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-3xl">military_tech</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-[#080812]/60 backdrop-blur-[20px] rounded-t-xl border-t border-white/10 shadow-[0_-4px_20px_rgba(156,72,235,0.2)] md:h-20 h-auto">
+<div class="flex justify-around items-center h-20 pb-safe px-4 max-w-container-max mx-auto">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center text-primary drop-shadow-[0_0_10px_rgba(177,197,255,0.5)] active:scale-110 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</a>
+<!-- AI Tutor -->
+<a class="flex flex-col items-center justify-center text-outline-variant hover:text-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined group-active:scale-110 transition-transform">psychology</span>
+<span class="font-label-caps text-label-caps mt-1">AI Tutor</span>
+</a>
+<!-- Hub -->
+<a class="flex flex-col items-center justify-center text-outline-variant hover:text-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined group-active:scale-110 transition-transform">auto_stories</span>
+<span class="font-label-caps text-label-caps mt-1">Hub</span>
+</a>
+<!-- Data -->
+<a class="flex flex-col items-center justify-center text-outline-variant hover:text-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined group-active:scale-110 transition-transform">insights</span>
+<span class="font-label-caps text-label-caps mt-1">Data</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-outline-variant hover:text-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined group-active:scale-110 transition-transform">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</a>
+</div>
+</nav>
+<script>
+        // Micro-interaction for score ring
+        document.addEventListener('DOMContentLoaded', () => {
+            const ring = document.querySelector('.progress-ring-circle');
+            if (ring) {
+                ring.style.strokeDashoffset = '552.92';
+                setTimeout(() => {
+                    ring.style.strokeDashoffset = '110';
+                }, 500);
+            }
+            
+            // Randomly pulse neural nodes
+            const nodes = document.querySelectorAll('.neural-node');
+            nodes.forEach((node, idx) => {
+                node.style.animationDelay = `${idx * 0.4}s`;
+            });
+        });
+    </script>
+</body></html>

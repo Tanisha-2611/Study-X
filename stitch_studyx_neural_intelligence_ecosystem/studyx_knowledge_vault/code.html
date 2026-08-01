@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StudyX | Smart Knowledge Vault</title>
+<!-- Font Integrations -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=Geist:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    :root {
+      --glass-bg: rgba(8, 8, 18, 0.6);
+      --glass-border: rgba(209, 213, 219, 0.1);
+      --neon-blue: rgba(0, 107, 255, 0.3);
+      --neon-violet: rgba(156, 72, 235, 0.3);
+    }
+
+    body {
+      background-color: #0f1418;
+      overflow-x: hidden;
+      color: #dfe3e9;
+    }
+
+    .liquid-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    }
+
+    .neon-glow-blue {
+      box-shadow: 0 0 20px var(--neon-blue);
+    }
+
+    .neon-glow-violet {
+      box-shadow: 0 0 20px var(--neon-violet);
+    }
+
+    .neural-node {
+      position: relative;
+    }
+
+    .neural-node::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      background: #b1c5ff;
+      border-radius: 50%;
+      box-shadow: 0 0 15px #b1c5ff;
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+      50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.4; }
+    }
+
+    .graph-line {
+      stroke: rgba(177, 197, 255, 0.2);
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawLine 3s forwards ease-out;
+    }
+
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Hide scrollbar but keep functionality */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#22005d",
+            "outline": "#8c90a1",
+            "on-secondary": "#3a0093",
+            "primary": "#b1c5ff",
+            "on-tertiary": "#490080",
+            "outline-variant": "#424655",
+            "on-primary-fixed-variant": "#0040a0",
+            "inverse-on-surface": "#2c3136",
+            "tertiary-fixed-dim": "#ddb7ff",
+            "on-error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#530dc6",
+            "secondary": "#cfbdff",
+            "surface-dim": "#0f1418",
+            "primary-container": "#006bff",
+            "secondary-container": "#5614c8",
+            "inverse-surface": "#dfe3e9",
+            "on-primary": "#002c72",
+            "inverse-primary": "#0056d0",
+            "tertiary-fixed": "#f0dbff",
+            "primary-fixed": "#dae2ff",
+            "tertiary": "#ddb7ff",
+            "surface-container-low": "#171c20",
+            "primary-fixed-dim": "#b1c5ff",
+            "surface-container-high": "#262a2f",
+            "surface-container": "#1b2025",
+            "surface-variant": "#31353a",
+            "on-primary-container": "#fffcff",
+            "secondary-fixed-dim": "#cfbdff",
+            "surface": "#0f1418",
+            "surface-container-lowest": "#0a0f13",
+            "on-tertiary-fixed-variant": "#6900b3",
+            "on-secondary-container": "#c2acff",
+            "on-tertiary-container": "#fffcff",
+            "surface-tint": "#b1c5ff",
+            "on-tertiary-fixed": "#2c0051",
+            "tertiary-container": "#9c48eb",
+            "on-primary-fixed": "#001847",
+            "on-surface": "#dfe3e9",
+            "secondary-fixed": "#e9ddff",
+            "surface-container-highest": "#31353a",
+            "error": "#ffb4ab",
+            "on-error": "#690005",
+            "surface-bright": "#353a3e",
+            "on-background": "#dfe3e9",
+            "background": "#0f1418",
+            "on-surface-variant": "#c2c6d8",
+            "error-container": "#93000a"
+          },
+          "fontFamily": {
+            "display-lg-mobile": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "label-caps": ["Geist"],
+            "headline-xl": ["Space Grotesk"],
+            "display-lg": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "mono-data": ["Geist"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg-mobile": ["40px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+            "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+            "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+            "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+            "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Background Shader -->
+<!-- STITCH_SHADER_START:ANIMATION_1 class="fixed inset-0 w-full h-full -z-10 opacity-40" -->
+<div class="fixed inset-0 w-full h-full -z-10 opacity-40" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_1" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_1');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+varying vec2 v_texCoord;
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 p = (uv - 0.5) * 2.0;
+    p.x *= u_resolution.x / u_resolution.y;
+
+    float t = u_time * 0.2;
+    
+    // Background void
+    vec3 color = vec3(0.01, 0.01, 0.02);
+    
+    // Neural "waves" / energy fields
+    for(float i = 1.0; i < 4.0; i++) {
+        p.x += 0.3 / i * sin(i * 3.0 * p.y + t + i * 1.5);
+        p.y += 0.3 / i * cos(i * 3.0 * p.x + t + i * 1.5);
+        
+        float dist = length(p);
+        float glow = 0.005 / abs(dist - 0.5);
+        
+        vec3 waveColor = mix(vec3(0.0, 0.42, 1.0), vec3(0.54, 0.36, 1.0), sin(t * 0.5) * 0.5 + 0.5);
+        color += waveColor * glow * (1.0 / i);
+    }
+    
+    // Subtle star/particle field
+    float noise = fract(sin(dot(uv ,vec2(12.9898,78.233))) * 43758.5453);
+    if(noise > 0.995) {
+        color += vec3(0.8, 0.9, 1.0) * (sin(u_time + noise * 100.0) * 0.5 + 0.5);
+    }
+
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_1 -->
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-[#080812]/60 backdrop-blur-[20px] border-b border-white/10 shadow-[0_0_20px_rgba(0,107,255,0.15)] flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="bubble_chart">bubble_chart</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile bg-clip-text text-transparent bg-gradient-to-r from-primary to-tertiary tracking-tighter">StudyX</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 mr-6">
+<a class="font-label-caps text-label-caps text-outline hover:text-primary transition-colors" href="#">LIBRARY</a>
+<a class="font-label-caps text-label-caps text-primary" href="#">VAULT</a>
+<a class="font-label-caps text-label-caps text-outline hover:text-primary transition-colors" href="#">COMMUNITY</a>
+</div>
+<div class="w-8 h-8 rounded-full border border-primary/30 bg-primary/10 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional high-resolution close-up portrait of a futuristic student with sleek neural interface implants near the temple. The lighting is dramatic with neon blue and violet highlights reflecting off the skin against a deep dark background, emphasizing a high-tech academic atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXozMpePBpRdplzcdU_APOKYTEWLxN1pUehS2tS5NAdWCYPJwSlGeGWNjPNw3XzqNqkQ8qYxEKkG-8u66rqvNKvFHuNDPSQ47ZOuDg9haTp_Mhx5ZKiFWzuGT2u1aJmelM2IiWhoX4EjDHLb1fMR73MwboB2ohzjzHTKtSo11RsiEQvk-L71aon5wzG9BIQmf7D7f8Q-XPQc20jqZS9mH1fCQsY5nLcnEzfZZiZgB1v9qkiYUyiaA"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto space-y-8">
+<!-- Hero Section / Search -->
+<section class="flex flex-col md:flex-row items-end justify-between gap-6">
+<div class="space-y-2">
+<h2 class="font-headline-md text-headline-md-mobile text-primary">Knowledge Vault</h2>
+<p class="text-outline font-body-md max-w-md">Your entire neural footprint, organized by AI. Navigate through topics as an interconnected universe.</p>
+</div>
+<div class="w-full md:w-96 relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-[#080812]/40 backdrop-blur-xl border border-white/10 rounded-xl py-3 pl-12 pr-4 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all font-body-md" placeholder="Query your consciousness..." type="text"/>
+</div>
+</section>
+<!-- Bento Layout Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Interactive Knowledge Graph (Large Center Column) -->
+<div class="lg:col-span-8 liquid-glass rounded-3xl p-6 relative overflow-hidden min-h-[500px] flex flex-col">
+<div class="flex justify-between items-center mb-6 relative z-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="hub">hub</span>
+<span class="font-label-caps text-label-caps tracking-widest text-secondary uppercase">Neural Graph</span>
+</div>
+<div class="flex gap-2">
+<button class="liquid-glass px-3 py-1 rounded-full text-[10px] font-label-caps hover:bg-white/10 transition-colors">RE-CENTER</button>
+<button class="liquid-glass px-3 py-1 rounded-full text-[10px] font-label-caps hover:bg-white/10 transition-colors">3D MODE</button>
+</div>
+</div>
+<!-- Simulated 3D Knowledge Graph UI -->
+<div class="flex-grow relative cursor-move">
+<svg class="absolute inset-0 w-full h-full opacity-60">
+<!-- Connection Lines -->
+<path class="graph-line" d="M 400 250 L 250 150" fill="none" stroke-width="2"></path>
+<path class="graph-line" d="M 400 250 L 550 150" fill="none" stroke-width="2"></path>
+<path class="graph-line" d="M 400 250 L 400 400" fill="none" stroke-width="2"></path>
+<path class="graph-line" d="M 250 150 L 150 100" fill="none" stroke-width="1.5"></path>
+<path class="graph-line" d="M 550 150 L 650 100" fill="none" stroke-width="1.5"></path>
+</svg>
+<!-- Floating Nodes -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group">
+<div class="neural-node w-12 h-12 bg-primary/20 rounded-full border border-primary/50 flex items-center justify-center transition-transform group-hover:scale-110 cursor-pointer">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="school">school</span>
+</div>
+<span class="mt-2 font-mono-data text-xs text-primary font-bold">PHYSICS</span>
+</div>
+<div class="absolute top-[25%] left-[30%] -translate-x-1/2 flex flex-col items-center group">
+<div class="w-8 h-8 bg-secondary/10 rounded-full border border-secondary/30 flex items-center justify-center transition-transform group-hover:scale-110 cursor-pointer">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="settings_motion">cloud_download</span>
+</div>
+<span class="mt-2 font-mono-data text-[10px] text-outline">Mechanics</span>
+</div>
+<div class="absolute top-[25%] left-[70%] -translate-x-1/2 flex flex-col items-center group">
+<div class="w-8 h-8 bg-tertiary/10 rounded-full border border-tertiary/30 flex items-center justify-center transition-transform group-hover:scale-110 cursor-pointer">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<span class="mt-2 font-mono-data text-[10px] text-outline">Quantum</span>
+</div>
+<div class="absolute top-[75%] left-[50%] -translate-x-1/2 flex flex-col items-center group">
+<div class="w-8 h-8 bg-outline-variant/10 rounded-full border border-outline-variant/30 flex items-center justify-center transition-transform group-hover:scale-110 cursor-pointer">
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="rocket">rocket</span>
+</div>
+<span class="mt-2 font-mono-data text-[10px] text-outline">Dynamics</span>
+</div>
+</div>
+<div class="absolute bottom-6 left-6 right-6 flex items-center justify-between text-outline-variant font-mono-data text-[10px]">
+<div class="flex gap-4">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span> Core Topics</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary"></span> Connections</span>
+</div>
+<span>NODES DETECTED: 1,248</span>
+</div>
+</div>
+<!-- Memory Visualization (Right Sidebar Upper) -->
+<div class="lg:col-span-4 space-y-6">
+<div class="liquid-glass rounded-3xl p-6 relative overflow-hidden">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="memory">memory</span>
+<span class="font-label-caps text-label-caps tracking-widest text-primary uppercase">Memory Retention</span>
+</div>
+<div class="space-y-4">
+<div class="space-y-1">
+<div class="flex justify-between text-xs font-mono-data text-outline">
+<span>Long-term Storage</span>
+<span class="text-primary">88%</span>
+</div>
+<div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[88%] shadow-[0_0_10px_rgba(177,197,255,0.5)]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-xs font-mono-data text-outline">
+<span>Active Recall</span>
+<span class="text-secondary">62%</span>
+</div>
+<div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-secondary to-secondary-container w-[62%] shadow-[0_0_10px_rgba(207,189,255,0.5)]"></div>
+</div>
+</div>
+</div>
+<div class="mt-6 p-4 bg-primary/5 border border-primary/20 rounded-xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border-2 border-primary border-t-transparent animate-spin flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xs" data-icon="bolt">bolt</span>
+</div>
+<div>
+<p class="text-xs font-bold text-primary">Optimizing Neurons...</p>
+<p class="text-[10px] text-outline">Schedule review for "Thermodynamics" in 2h</p>
+</div>
+</div>
+</div>
+<!-- AI Generated Highlights -->
+<div class="liquid-glass rounded-3xl p-6 relative">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-tertiary" data-icon="auto_fix_high">auto_fix_high</span>
+<span class="font-label-caps text-label-caps tracking-widest text-tertiary uppercase">AI Smart Insights</span>
+</div>
+<div class="space-y-3">
+<div class="group p-3 hover:bg-white/5 rounded-xl border border-transparent hover:border-white/10 transition-all cursor-pointer">
+<h4 class="text-sm font-semibold mb-1 text-on-surface">Conceptual Bridge Detected</h4>
+<p class="text-xs text-outline line-clamp-2">The relationship between Entropy and Information Theory has grown stronger in your graph.</p>
+</div>
+<div class="group p-3 hover:bg-white/5 rounded-xl border border-transparent hover:border-white/10 transition-all cursor-pointer">
+<h4 class="text-sm font-semibold mb-1 text-on-surface">Knowledge Gap Found</h4>
+<p class="text-xs text-outline line-clamp-2">You have 12 notes on Linear Algebra but 0 on Eigenvalues. Link suggested.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Liquid Glass Card Feed (Bottom Section) -->
+<section class="space-y-6 pt-12">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-2xl text-on-surface">Recent Neural Captures</h3>
+<button class="text-primary font-label-caps text-xs flex items-center gap-1 hover:gap-2 transition-all">
+          VIEW ALL ASSETS <span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- AI Card 1 -->
+<div class="liquid-glass rounded-2xl p-5 group hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="description">description</span>
+</div>
+<div class="flex gap-1">
+<span class="bg-primary/10 text-primary text-[8px] px-2 py-0.5 rounded-full font-bold">CORE</span>
+<span class="bg-white/5 text-outline text-[8px] px-2 py-0.5 rounded-full">PHYSICS</span>
+</div>
+</div>
+<h4 class="font-headline-md text-lg text-on-surface mb-2">Kinematics vs. Dynamics</h4>
+<p class="text-sm text-outline mb-4 font-body-md line-clamp-3">AI Summary: Distinguishes between motion description and the forces causing it. Essential for solving complex Newton's 2nd law problems.</p>
+<div class="flex items-center justify-between pt-4 border-t border-white/5">
+<span class="text-[10px] font-mono-data text-outline-variant">UPDATED 2H AGO</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-background bg-surface overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up image of digital neurons firing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUKBqUZX43LCMQoJ2M3j1A6Tnq8YsnrajBg5jArU--bYdvQdpYN5WJS_Qa9GhJhs3YThikblDGkxT-dVDuIgcGUJV3JFGfXJczZ3bm95p1riFB8E9PKheTN9YajzR9TBOiRU1PEFqYoMllVHj5F0cCEWsl_Cb9E5ZA5HC72poSa6RjZdv9RTm_kgGjhj4YKFEsM2rY74GSH8s5OZz7znOnOOiB8ST9Ht9XIQv9nTDa30FgaD7MTds"/>
+</div>
+<div class="w-6 h-6 rounded-full border border-background bg-surface-container-high flex items-center justify-center text-[8px]">AI</div>
+</div>
+</div>
+</div>
+<!-- AI Card 2 -->
+<div class="liquid-glass rounded-2xl p-5 group hover:-translate-y-1 transition-transform">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-tertiary/10 border border-tertiary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="movie">movie</span>
+</div>
+<div class="flex gap-1">
+<span class="bg-tertiary/10 text-tertiary text-[8px] px-2 py-0.5 rounded-full font-bold">ANALYZED</span>
+<span class="bg-white/5 text-outline text-[8px] px-2 py-0.5 rounded-full">LECTURE</span>
+</div>
+</div>
+<h4 class="font-headline-md text-lg text-on-surface mb-2">Quantum Entanglement</h4>
+<p class="text-sm text-outline mb-4 font-body-md line-clamp-3">The non-local connection between particles. AI extracted 4 key timestamps and generated a flashcard set for EPR paradox.</p>
+<div class="flex items-center justify-between pt-4 border-t border-white/5">
+<span class="text-[10px] font-mono-data text-outline-variant">EXTRACTED 5H AGO</span>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- AI Card 3 -->
+<div class="liquid-glass rounded-2xl p-5 group hover:-translate-y-1 transition-transform border-l-4 border-l-secondary">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 border border-secondary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="record_voice_over">record_voice_over</span>
+</div>
+<div class="flex gap-1">
+<span class="bg-secondary/20 text-secondary text-[8px] px-2 py-0.5 rounded-full font-bold">LIVE</span>
+<span class="bg-white/5 text-outline text-[8px] px-2 py-0.5 rounded-full">NOTES</span>
+</div>
+</div>
+<h4 class="font-headline-md text-lg text-on-surface mb-2">Study Session #42</h4>
+<p class="text-sm text-outline mb-4 font-body-md line-clamp-3">Real-time transcription of your debate on Wave-Particle Duality. 98% conceptual accuracy detected.</p>
+<div class="flex items-center justify-between pt-4 border-t border-white/5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<span class="text-[10px] font-mono-data text-secondary">ACTIVE SYNC</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-[#080812]/60 backdrop-blur-[20px] border-t border-white/10 shadow-[0_-4px_20px_rgba(156,72,235,0.2)] md:h-20 h-auto">
+<div class="flex justify-around items-center h-20 pb-safe px-4 max-w-lg mx-auto">
+<a class="flex flex-col items-center justify-center text-outline-variant hover:text-primary transition-colors active:scale-110 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline-variant hover:text-primary transition-colors active:scale-110 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-caps text-[10px] mt-1">AI Tutor</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline-variant hover:text-primary transition-colors active:scale-110 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+<span class="font-label-caps text-[10px] mt-1">Hub</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary drop-shadow-[0_0_10px_rgba(177,197,255,0.5)] active:scale-110 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="insights" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-label-caps text-[10px] mt-1">Data</span>
+</a>
+<a class="flex flex-col items-center justify-center text-outline-variant hover:text-primary transition-colors active:scale-110 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-[10px] mt-1">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Interactive Particles / Micro-interactions -->
+<script>
+    // Simple micro-interaction for glass cards
+    document.querySelectorAll('.liquid-glass').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+        
+        // Add a subtle dynamic glow to the border
+        card.style.borderColor = `rgba(177, 197, 255, 0.3)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.borderColor = `rgba(209, 213, 219, 0.1)`;
+      });
+    });
+
+    // Neural Graph dragging simulation placeholder
+    const graph = document.querySelector('.lg\\:col-span-8');
+    let isDragging = false;
+    let startX, startY;
+
+    graph.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    graph.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      // In a real app, this would update the SVGs and nodes positions
+    });
+  </script>
+</body></html>
